@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Barbie's Weather Map 🌸</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌸 Barbie's Weather Map 🌸</h1>
+                <p>Real-time weather data with beautiful pink barbie views</p>
+            </div>
+        </header>
+
+        <!-- Main Application -->
+        <main class="main">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Search Section -->
+                <section class="search-section">
+                    <h3>🌸 Search Stations 🌸</h3>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search by station name or ID..."
+                        class="search-input"
+                    >
+                </section>
+
+                <!-- Station Info -->
+                <section class="station-info" id="stationInfo">
+                    <h3>🌸 Station Details 🌸</h3>
+                    <div class="station-content">
+                        <p class="placeholder">Click on a station marker to view details</p>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-section" id="chartsSection" style="display: none;">
+                    <h3>📈 Weather Trends (7 Days)</h3>
+                    
+                    <!-- Temperature Chart -->
+                    <div class="chart-container">
+                        <h4>🌡️ Temperature</h4>
+                        <canvas id="temperatureChart"></canvas>
+                    </div>
+                    
+                    <!-- Wind Chart -->
+                    <div class="chart-container">
+                        <h4>💨 Wind Speed</h4>
+                        <canvas id="windChart"></canvas>
+                    </div>
+                    
+                    <!-- Pressure Chart -->
+                    <div class="chart-container">
+                        <h4>🔽 Pressure & Humidity</h4>
+                        <canvas id="pressureChart"></canvas>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Map Container -->
+            <div class="map-container">
+                <div id="map"></div>
+                
+                <!-- Map Controls -->
+                <div class="map-controls">
+                    <button id="refreshBtn" class="control-btn" title="Refresh Data">
+                        🌸 Refresh 🌸
+                    </button>
+                    <button id="centerBtn" class="control-btn" title="Center Map">
+                        🌸 Center 🌸
+                    </button>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="loading-indicator">
+                    <div class="spinner"></div>
+                    <p>Loading weather data...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
